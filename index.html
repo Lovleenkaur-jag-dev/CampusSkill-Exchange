@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>CampusSkill Exchange | Peer-to-Peer Skill Time Bank</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #f8f7ff;
+      color: #1a1a2e;
+      scroll-behavior: smooth;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    :root {
+      --primary-dark: #2d2b55;
+      --primary: #5b4b8a;
+      --primary-light: #8b7bb5;
+      --accent: #ff6b6b;
+      --accent-soft: #ff9f6e;
+      --bg-light: #fefbf7;
+      --card-white: #ffffff;
+      --transition-default: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+    }
+
+    /* Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+      padding: 0.9rem 0;
+      transition: var(--transition-default);
+    }
+
+    .nav-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .logo h1 {
+      font-size: 1.7rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #3b2b6b, #6b4e9e);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .logo span {
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: #6b4e9e;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.8rem;
+      list-style: none;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 500;
+      color: #2d2b55;
+      transition: 0.2s;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+
+    .nav-links a:hover {
+      color: #ff6b6b;
+    }
+
+    .btn-outline-small {
+      border: 2px solid #6b4e9e;
+      padding: 0.4rem 1.2rem;
+      border-radius: 40px;
+      background: transparent;
+      font-weight: 600;
+      color: #6b4e9e;
+      transition: 0.2s;
+      cursor: pointer;
+    }
+
+    .btn-outline-small:hover {
+      background: #6b4e9e;
+      color: white;
+    }
+
+    .btn-primary {
+      background: linear-gradient(105deg, #6b4e9e, #4a3b77);
+      border: none;
+      padding: 12px 32px;
+      border-radius: 44px;
+      font-weight: 600;
+      font-size: 1rem;
+      color: white;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 8px 18px rgba(107, 78, 158, 0.25);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      border: 2px solid #6b4e9e;
+      padding: 10px 28px;
+      border-radius: 44px;
+      font-weight: 600;
+      color: #6b4e9e;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .btn-secondary:hover {
+      background: #6b4e9e;
+      color: white;
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 70px 0 80px;
+      background: linear-gradient(125deg, #fff7f0 0%, #f2eaff 100%);
+    }
+
+    .hero-grid {
+      display: flex;
+      align-items: center;
+      gap: 48px;
+      flex-wrap: wrap;
+    }
+
+    .hero-content {
+      flex: 1;
+    }
+
+    .hero-content h1 {
+      font-size: 3.2rem;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 20px;
+      color: #2d2b55;
+    }
+
+    .hero-highlight {
+      color: #ff6b6b;
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 32px;
+      margin-top: 24px;
+    }
+
+    .stat h3 {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: #6b4e9e;
+    }
+
+    .hero-image {
+      flex: 1;
+      border-radius: 32px;
+      overflow: hidden;
+      box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.15);
+    }
+
+    .hero-image img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    section {
+      padding: 80px 0;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 2.4rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+      color: #2d2b55;
+    }
+
+    .section-sub {
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto 56px;
+      color: #6a6a85;
+    }
+
+    .steps-grid, .features-grid, .testimonials-grid, .sdg-grid, .resources-grid, .faq-grid, .blog-grid, .partners-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 32px;
+    }
+
+    .step-card, .feature-item, .testimonial, .sdg-card, .resource-card, .faq-card, .blog-card, .partner-card {
+      background: white;
+      border-radius: 32px;
+      padding: 28px;
+      text-align: center;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.04);
+      transition: 0.3s;
+      border: 1px solid #ede6f5;
+    }
+
+    .step-card:hover, .feature-item:hover, .blog-card:hover {
+      transform: translateY(-6px);
+    }
+
+    .step-number {
+      background: #efeaff;
+      width: 64px;
+      height: 64px;
+      line-height: 64px;
+      border-radius: 64px;
+      font-size: 1.9rem;
+      font-weight: 800;
+      color: #6b4e9e;
+      margin: 0 auto 20px;
+    }
+
+    .feature-icon {
+      font-size: 2.6rem;
+      color: #ff7b5c;
+      margin-bottom: 18px;
+    }
+
+    .cta-section {
+      background: linear-gradient(110deg, #3b2b6b 0%, #6b4e9e 100%);
+      border-radius: 48px;
+      padding: 60px 48px;
+      text-align: center;
+      color: white;
+      margin: 40px 0;
+    }
+
+    footer {
+      background: #1e1b38;
+      color: #cdc9e6;
+      padding: 48px 0 24px;
+    }
+
+    .footer-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 32px;
+    }
+
+    @media (max-width: 850px) {
+      .nav-container { flex-direction: column; }
+      .hero-content h1 { font-size: 2.2rem; }
+      .hero-grid { flex-direction: column; text-align: center; }
+      .hero-stats { justify-content: center; }
+    }
+
+    /* Modal Styles */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(8px);
+      z-index: 2000;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal.active {
+      display: flex;
+      animation: modalFadeIn 0.3s ease;
+    }
+
+    @keyframes modalFadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .modal-content {
+      background: white;
+      border-radius: 48px;
+      padding: 40px;
+      width: 90%;
+      max-width: 480px;
+      position: relative;
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);
+      animation: modalSlideUp 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+    }
+
+    @keyframes modalSlideUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .close-modal {
+      position: absolute;
+      top: 24px;
+      right: 28px;
+      font-size: 1.6rem;
+      cursor: pointer;
+      color: #999;
+      transition: 0.2s;
+    }
+
+    .close-modal:hover {
+      color: #ff6b6b;
+      transform: rotate(90deg);
+    }
+
+    .modal-header { text-align: center; margin-bottom: 32px; }
+    .modal-header .logo-icon { font-size: 3rem; background: linear-gradient(135deg, #6b4e9e, #ff9f6e); -webkit-background-clip: text; background-clip: text; color: transparent; margin-bottom: 12px; }
+    .modal-header h2 { font-size: 1.8rem; font-weight: 700; color: #2d2b55; }
+    .input-group { margin-bottom: 20px; }
+    .input-group input { width: 100%; padding: 14px 18px; border: 2px solid #ede6f5; border-radius: 28px; font-family: 'Poppins', sans-serif; font-size: 1rem; background: #faf9ff; }
+    .input-group input:focus { outline: none; border-color: #6b4e9e; }
+    .auth-btn { width: 100%; justify-content: center; margin-top: 10px; }
+    .demo-note { background: #f0ebfc; border-radius: 28px; padding: 12px; text-align: center; font-size: 0.8rem; margin-top: 20px; }
+
+    /* Profile Sidebar Styles (keeping existing) */
+    .profile-section { display: none; margin: 40px 0; }
+    .profile-section.active-section { display: block; animation: profileFadeIn 0.5s ease-out; }
+    @keyframes profileFadeIn { from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: scale(1); } }
+    .profile-dashboard { display: flex; flex-wrap: wrap; gap: 32px; }
+    .profile-sidebar { flex: 0 0 280px; background: linear-gradient(135deg, #2d2b55, #3b3570); border-radius: 40px; padding: 32px 24px; color: white; position: sticky; top: 100px; align-self: flex-start; }
+    .sidebar-avatar { text-align: center; margin-bottom: 28px; }
+    .sidebar-avatar .avatar-icon { width: 100px; height: 100px; background: linear-gradient(135deg, #ff9f6e, #ff6b6b); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 3rem; margin: 0 auto 16px; border: 4px solid rgba(255,255,255,0.3); }
+    .sidebar-menu li { padding: 14px 16px; margin: 8px 0; border-radius: 28px; cursor: pointer; display: flex; align-items: center; gap: 12px; }
+    .sidebar-menu li:hover { background: rgba(255,255,255,0.15); }
+    .profile-main { flex: 1; min-width: 280px; }
+    .profile-header-card { background: white; border-radius: 32px; padding: 28px; margin-bottom: 28px; display: flex; flex-wrap: wrap; align-items: center; gap: 24px; }
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 20px; margin-bottom: 28px; }
+    .stat-card { background: white; border-radius: 24px; padding: 20px; text-align: center; }
+    .info-card { background: white; border-radius: 28px; padding: 24px; margin-bottom: 28px; }
+    .skill-tag { background: #f0ebfc; padding: 6px 16px; border-radius: 30px; font-size: 0.8rem; display: inline-block; margin: 4px 6px 4px 0; color: #5b4b8a; }
+    .video-upload-area { border: 2px dashed #c4b5e0; border-radius: 24px; padding: 20px; text-align: center; background: #faf8ff; }
+    .progress-bar { background: #e8e0f5; border-radius: 30px; height: 8px; overflow: hidden; margin: 12px 0; }
+    .progress-fill { background: linear-gradient(90deg, #6b4e9e, #ff9f6e); width: 68%; height: 100%; border-radius: 30px; }
+    .tab-content { display: none; }
+    #tab-overview { display: block; }
+    @media (max-width: 850px) { .profile-dashboard { flex-direction: column; } .profile-sidebar { flex: auto; position: relative; top: 0; } }
+  </style>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="container nav-container">
+    <div class="logo">
+      <h1>CampusSkill Exchange</h1>
+      <span>peer-to-peer · time bank</span>
+    </div>
+    <ul class="nav-links">
+      <li><a onclick="showHome()">Home</a></li>
+      <li><a onclick="showProfile()" id="navProfile" style="display:none;">My Profile</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#how-it-works">How it Works</a></li>
+      <li><a href="#features">Features</a></li>
+      <li><a href="#sdg">SDG Impact</a></li>
+      <li><a href="#testimonials">Stories</a></li>
+      <li><a href="#resources">Resources</a></li>
+      <li><a href="#blog">Blog</a></li>
+      <li><a href="#partners">Partners</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a id="authBtn" class="btn-outline-small" onclick="openLoginModal()">Login / Register</a></li>
+      <li><a id="logoutBtn" style="display:none;" class="btn-outline-small" onclick="logout()">Logout</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main>
+  <div id="homeSection">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <h1>Learn Anything.<br>Teach Anything.<br><span class="hero-highlight">Zero Money.</span></h1>
+          <p>CampusSkill Exchange is a skill time bank where every student earns credits by teaching and spends them to learn. No financial barriers — just pure knowledge economy.</p>
+          <button class="btn-primary" onclick="openLoginModal()"><i class="fas fa-exchange-alt"></i> Start exchanging</button>
+          <div class="hero-stats">
+            <div class="stat"><h3>15k+</h3><p>Skills shared</p></div>
+            <div class="stat"><h3>50+</h3><p>Univ partners</p></div>
+            <div class="stat"><h3>99%</h3><p>Satisfaction</p></div>
+          </div>
+        </div>
+        <div class="hero-image">
+          <img src="https://images.pexels.com/photos/3184418/pexels-photo-3184418.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Students collaborating">
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <h2 class="section-title">Why CampusSkill Exchange?</h2>
+        <p class="section-sub">Bridging the employability gap through peer-to-peer knowledge exchange</p>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px,1fr)); gap: 32px;">
+          <div style="background:white; border-radius:32px; padding:28px;"><i class="fas fa-chart-line" style="font-size:2.5rem; color:#ff7b5c;"></i><h3 style="margin:16px 0">The Problem</h3><p>Only 48.7% of Indian graduates are employable (India Skills Report 2023). 70% feel curriculum isn't industry-ready. Paid courses exclude economically weaker students.</p></div>
+          <div style="background:white; border-radius:32px; padding:28px;"><i class="fas fa-handshake" style="font-size:2.5rem; color:#ff7b5c;"></i><h3 style="margin:16px 0">Our Solution</h3><p>1 hour teaching = 10 Skill Credits. No money changes hands — just pure skill exchange. Every student becomes both teacher and learner.</p></div>
+          <div style="background:white; border-radius:32px; padding:28px;"><i class="fas fa-globe" style="font-size:2.5rem; color:#ff7b5c;"></i><h3 style="margin:16px 0">Our Vision</h3><p>A self-sustaining knowledge economy within every university campus where every student can learn any skill for free.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="how-it-works" style="background:#fefaf5;">
+      <div class="container">
+        <h2 class="section-title">How It Works</h2>
+        <p class="section-sub">Four simple steps to start your skill exchange journey</p>
+        <div class="steps-grid">
+          <div class="step-card"><div class="step-number">1</div><h3>📋 List Skills</h3><p>Create your profile and list what you can teach and what you want to learn.</p></div>
+          <div class="step-card"><div class="step-number">2</div><h3>🔍 Match & Book</h3><p>Search for skills, filter by rating and availability, send session requests.</p></div>
+          <div class="step-card"><div class="step-number">3</div><h3>🤝 Exchange</h3><p>Meet online or on campus for a 1-hour skill session. Learn and grow together.</p></div>
+          <div class="step-card"><div class="step-number">4</div><h3>⭐ Rate & Earn</h3><p>Rate each other after the session. Teachers earn 10 credits, learners spend 10.</p></div>
+        </div>
+        <div style="text-align:center; margin-top:44px; background:#f0ebfc; padding:18px; border-radius:60px;">
+          <i class="fas fa-coins"></i> <strong>Time Banking Core:</strong> 1 teaching hour = 10 credits | 1 learning hour = 10 credits | Credits expire each semester
+        </div>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="container">
+        <h2 class="section-title">Powerful Features</h2>
+        <p class="section-sub">Everything you need for seamless peer-to-peer skill exchange</p>
+        <div class="features-grid">
+          <div class="feature-item"><div class="feature-icon"><i class="fas fa-credit-card"></i></div><h4>Skill Credits™</h4><p>Earn digital credits by teaching — spend on any skill. 100% barter economy, no hidden costs.</p></div>
+          <div class="feature-item"><div class="feature-icon"><i class="fas fa-medal"></i></div><h4>Reputation & Badges</h4><p>Ratings, leaderboard, “Expert in Python”, “Top Teacher” badges — verifiable credentials.</p></div>
+          <div class="feature-item"><div class="feature-icon"><i class="fas fa-calendar-check"></i></div><h4>Smart Session Manager</h4><p>Schedule, reminders, in-person/virtual modes. Sync with calendar and track progress.</p></div>
+          <div class="feature-item"><div class="feature-icon"><i class="fas fa-chart-line"></i></div><h4>Gamification</h4><p>Level up from Novice → Guru, unlock achievements, referral bonuses. Stay motivated.</p></div>
+          <div class="feature-item"><div class="feature-icon"><i class="fas fa-shield-alt"></i></div><h4>Safety & Moderation</h4><p>.edu email verification, flagging system, session guidelines. Faculty oversight optional.</p></div>
+          <div class="feature-item"><div class="feature-icon"><i class="fas fa-mobile-alt"></i></div><h4>Mobile First</h4><p>Fully responsive web app, low-data mode, accessible from dorm or library.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="sdg" style="background:#faf5ff;">
+      <div class="container">
+        <h2 class="section-title">Aligning with UN Sustainable Development Goals</h2>
+        <p class="section-sub">Our commitment to global education equity</p>
+        <div class="sdg-grid">
+          <div class="sdg-card"><i class="fas fa-graduation-cap" style="font-size:2rem; color:#6b4e9e;"></i><h3>SDG 4: Quality Education</h3><p>Provides inclusive, equitable quality education through peer learning without financial barriers.</p></div>
+          <div class="sdg-card"><i class="fas fa-briefcase" style="font-size:2rem; color:#6b4e9e;"></i><h3>SDG 8: Decent Work</h3><p>Enhances employability through practical skill development valued by employers.</p></div>
+          <div class="sdg-card"><i class="fas fa-scale-balanced" style="font-size:2rem; color:#6b4e9e;"></i><h3>SDG 10: Reduced Inequality</h3><p>Removes financial barriers to skill acquisition, ensuring equal access regardless of economic background.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="testimonials">
+      <div class="container">
+        <h2 class="section-title">Success Stories</h2>
+        <p class="section-sub">Real impact from our growing community</p>
+        <div class="testimonials-grid">
+          <div class="testimonial"><i class="fas fa-quote-left" style="color:#ff7b5c; font-size:1.5rem;"></i><p style="margin:16px 0;">“I taught Python basics to juniors and earned enough credits to learn UI/UX design. It changed my career path completely.”</p><div><strong>Riya M.</strong> - CS Major, Placed at Microsoft</div></div>
+          <div class="testimonial"><i class="fas fa-quote-left" style="color:#ff7b5c; font-size:1.5rem;"></i><p style="margin:16px 0;">“As a first-generation learner, paid courses were impossible. CampusSkill Exchange helped me learn data analytics for free. Now I'm placed!”</p><div><strong>Amit S.</strong> - Data Analyst, Class of 2025</div></div>
+          <div class="testimonial"><i class="fas fa-quote-left" style="color:#ff7b5c; font-size:1.5rem;"></i><p style="margin:16px 0;">“The gamification keeps me coming back. I've taught 20+ hours of public speaking, and the credits let me learn guitar. Win-win.”</p><div><strong>Neha K.</strong> - Student Leader, Debate Club President</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="resources">
+      <div class="container">
+        <h2 class="section-title">Free Learning Resources</h2>
+        <p class="section-sub">Curated materials to help you get started</p>
+        <div class="resources-grid">
+          <div class="resource-card"><i class="fas fa-file-pdf" style="font-size:2rem; color:#ff7b5c;"></i><h4>Skill Teaching Guide</h4><p>Best practices for effective peer teaching and session planning.</p><button class="btn-secondary btn-small" style="margin-top:12px;">Download →</button></div>
+          <div class="resource-card"><i class="fas fa-video" style="font-size:2rem; color:#ff7b5c;"></i><h4>Video Tutorials</h4><p>Watch recorded sessions from top teachers on various skills.</p><button class="btn-secondary btn-small" style="margin-top:12px;">Watch →</button></div>
+          <div class="resource-card"><i class="fas fa-chart-simple" style="font-size:2rem; color:#ff7b5c;"></i><h4>Skill Assessment</h4><p>Take free assessments to identify your strengths and learning gaps.</p><button class="btn-secondary btn-small" style="margin-top:12px;">Start →</button></div>
+          <div class="resource-card"><i class="fas fa-users" style="font-size:2rem; color:#ff7b5c;"></i><h4>Community Events</h4><p>Join weekly skill-sharing workshops and networking sessions.</p><button class="btn-secondary btn-small" style="margin-top:12px;">Register →</button></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="blog">
+      <div class="container">
+        <h2 class="section-title">Latest from Our Blog</h2>
+        <p class="section-sub">Insights, tips, and stories from the skill-sharing community</p>
+        <div class="blog-grid">
+          <div class="blog-card"><i class="fas fa-lightbulb" style="font-size:2rem; color:#ff7b5c;"></i><h4>10 Skills That Will Be Most In-Demand in 2025</h4><p>Discover which skills employers are looking for and how to acquire them through peer learning.</p><button class="btn-secondary btn-small" style="margin-top:12px;">Read More →</button></div>
+          <div class="blog-card"><i class="fas fa-chalkboard-user" style="font-size:2rem; color:#ff7b5c;"></i><h4>How to Be an Effective Peer Teacher</h4><p>Tips and techniques to make your teaching sessions engaging and impactful for learners.</p><button class="btn-secondary btn-small" style="margin-top:12px;">Read More →</button></div>
+          <div class="blog-card"><i class="fas fa-handshake" style="font-size:2rem; color:#ff7b5c;"></i><h4>Building Your Professional Network on Campus</h4><p>Leverage skill exchange to connect with like-minded peers and future collaborators.</p><button class="btn-secondary btn-small" style="margin-top:12px;">Read More →</button></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="partners" style="background:#faf5ff;">
+      <div class="container">
+        <h2 class="section-title">Our Partners & Collaborators</h2>
+        <p class="section-sub">Working together to build inclusive learning ecosystems</p>
+        <div class="partners-grid">
+          <div class="partner-card"><i class="fas fa-university" style="font-size:2rem; color:#6b4e9e;"></i><h4>Lovely Professional University</h4><p>Pilot Partner & Institutional Collaborator</p></div>
+          <div class="partner-card"><i class="fas fa-chalkboard" style="font-size:2rem; color:#6b4e9e;"></i><h4>National Skill Development Corporation</h4><p>Skill Development Ally</p></div>
+          <div class="partner-card"><i class="fas fa-globe" style="font-size:2rem; color:#6b4e9e;"></i><h4>UN SDSN</h4><p>SDG Partnership Network</p></div>
+          <div class="partner-card"><i class="fas fa-laptop-code" style="font-size:2rem; color:#6b4e9e;"></i><h4>EdTech India Forum</h4><p>Knowledge Partner</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" style="background:#fefaf5;">
+      <div class="container">
+        <h2 class="section-title">Frequently Asked Questions</h2>
+        <p class="section-sub">Everything you need to know about CampusSkill Exchange</p>
+        <div class="faq-grid">
+          <div class="faq-card"><h4><i class="fas fa-question-circle"></i> Is it really free?</h4><p>Yes! 100% free for all students. No hidden charges, no premium tiers. You earn credits by teaching and spend them to learn.</p></div>
+          <div class="faq-card"><h4><i class="fas fa-clock"></i> How do credits work?</h4><p>1 hour of teaching = 10 Skill Credits. 1 hour of learning = 10 Skill Credits. Credits expire at semester end to ensure active participation.</p></div>
+          <div class="faq-card"><h4><i class="fas fa-shield"></i> Is it safe?</h4><p>All users verify with campus email. Sessions can be reported and reviewed. We recommend meeting in public campus spaces or using video calls.</p></div>
+          <div class="faq-card"><h4><i class="fas fa-certificate"></i> Do I get certificates?</h4><p>Yes! Top teachers receive verified skill badges and certificates recognized by partner universities and employers.</p></div>
+          <div class="faq-card"><h4><i class="fas fa-globe"></i> Which skills can I exchange?</h4><p>Any skill! Technical (coding, design), Academic (math, languages), Creative (music, art), Soft Skills (public speaking, leadership).</p></div>
+          <div class="faq-card"><h4><i class="fas fa-mobile"></i> Is there a mobile app?</h4><p>Our web app is fully responsive and works on all devices. Native apps coming soon!</p></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="container">
+      <div class="cta-section">
+        <h2>Ready to transform your learning journey?</h2>
+        <p>Join thousands of students already exchanging skills for free.</p>
+        <button class="btn-primary" onclick="openLoginModal()" style="background:white; color:#6b4e9e;"><i class="fas fa-rocket"></i> Get Started Now — It's Free</button>
+        <p style="margin-top:20px;">🔐 Campus email verification • Zero cost • 10 bonus credits for first session</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROFILE SECTION WITH SIDEBAR -->
+  <div id="profileSection" class="profile-section container" style="display:none;">
+    <div class="profile-dashboard">
+      <div class="profile-sidebar">
+        <div class="sidebar-avatar">
+          <div class="avatar-icon"><i class="fas fa-user-graduate"></i></div>
+          <h3 id="sidebarName">Alex Johnson</h3>
+          <p id="sidebarEmail">alex@university.edu</p>
+          <span class="skill-tag" style="background:rgba(255,255,255,0.2); color:white;">⭐ Verified Student</span>
+        </div>
+        <ul class="sidebar-menu">
+          <li class="active" onclick="switchTab('overview')"><i class="fas fa-tachometer-alt"></i> Overview</li>
+          <li onclick="switchTab('skills')"><i class="fas fa-code"></i> My Skills</li>
+          <li onclick="switchTab('videos')"><i class="fas fa-video"></i> Media</li>
+          <li onclick="switchTab('achievements')"><i class="fas fa-trophy"></i> Achievements</li>
+          <li onclick="switchTab('settings')"><i class="fas fa-cog"></i> Settings</li>
+        </ul>
+        <div style="margin-top: 30px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.2);">
+          <button class="btn-secondary" style="background:transparent; border-color:rgba(255,255,255,0.5); color:white; width:100%;" onclick="addSampleCredits()"><i class="fas fa-plus-circle"></i> +50 Credits</button>
+        </div>
+      </div>
+
+      <div class="profile-main">
+        <div id="tab-overview" class="tab-content">
+          <div class="profile-header-card">
+            <div class="profile-header-avatar" style="width:80px; height:80px; background:linear-gradient(135deg,#6b4e9e,#ff9f6e); border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:2.5rem;"><i class="fas fa-user-graduate"></i></div>
+            <div><h2 id="profileName">Alex Johnson</h2><p id="profileEmail">alex@university.edu</p><span class="skill-tag"><i class="fas fa-calendar-alt"></i> Member since 2025</span><span class="skill-tag"><i class="fas fa-map-marker-alt"></i> LPU Campus</span></div>
+          </div>
+          <div class="stats-grid">
+            <div class="stat-card"><i class="fas fa-coins"></i><div class="stat-number" id="creditBalance">240</div><p>Skill Credits</p></div>
+            <div class="stat-card"><i class="fas fa-chalkboard-user"></i><div class="stat-number" id="totalHours">28</div><p>Hours Taught</p></div>
+            <div class="stat-card"><i class="fas fa-users"></i><div class="stat-number">15</div><p>Students Mentored</p></div>
+            <div class="stat-card"><i class="fas fa-star"></i><div class="stat-number">4.9</div><p>Avg Rating</p></div>
+          </div>
+          <div class="info-card"><h3><i class="fas fa-chart-line"></i> Teaching Progress</h3><div class="progress-bar"><div class="progress-fill"></div></div><p>Level: <strong>Expert Teacher</strong> (28/30 hours to Master Educator)</p></div>
+          <div class="info-card"><h3><i class="fas fa-clock"></i> Recent Activity</h3><div class="recent-item" style="display:flex; justify-content:space-between; padding:10px 0;"><span><i class="fas fa-chalkboard"></i> Taught "Python Basics" to 5 students</span><span style="color:#6b4e9e;">+50 credits</span></div><div class="recent-item" style="display:flex; justify-content:space-between; padding:10px 0;"><span><i class="fas fa-graduation-cap"></i> Learned "UI/UX Design" from Priya S.</span><span style="color:#ff7b5c;">-30 credits</span></div><div class="recent-item" style="display:flex; justify-content:space-between; padding:10px 0;"><span><i class="fas fa-star"></i> Received 5-star rating (x3)</span><span style="color:#6b4e9e;">Reputation ↑</span></div></div>
+        </div>
+        <div id="tab-skills" class="tab-content" style="display:none;">
+          <div class="info-card"><h3><i class="fas fa-chalkboard-user"></i> Skills I Teach</h3><div id="skillsTeachList"></div><button class="btn-secondary btn-small" style="margin-top:16px;" onclick="addSkillPrompt()"><i class="fas fa-plus"></i> Add New Skill</button></div>
+          <div class="info-card"><h3><i class="fas fa-graduation-cap"></i> Skills I'm Learning</h3><div id="skillsLearnList"></div></div>
+        </div>
+        <div id="tab-videos" class="tab-content" style="display:none;">
+          <div class="info-card"><h3><i class="fas fa-video"></i> My Demo Video</h3><div class="video-upload-area"><i class="fas fa-cloud-upload-alt" style="font-size:2rem; color:#6b4e9e;"></i><input type="file" id="profileVideoUpload" accept="video/mp4, video/webm" style="display:none;"><button class="btn-secondary" onclick="document.getElementById('profileVideoUpload').click()"><i class="fas fa-upload"></i> Choose Video</button><div id="videoPreview" style="margin-top:16px;"></div></div></div>
+        </div>
+        <div id="tab-achievements" class="tab-content" style="display:none;">
+          <div class="info-card"><h3><i class="fas fa-trophy"></i> Badges & Achievements</h3><div><span class="skill-tag">🏆 Top 10 Teacher</span><span class="skill-tag">🔥 5-Star Streak</span><span class="skill-tag">💎 Python Expert</span><span class="skill-tag">🎯 10 Sessions Completed</span></div></div>
+        </div>
+        <div id="tab-settings" class="tab-content" style="display:none;">
+          <div class="info-card"><h3><i class="fas fa-user-edit"></i> Profile Settings</h3><p><strong>Email:</strong> <span id="settingsEmail">alex@university.edu</span></p><p><strong>University:</strong> Lovely Professional University</p><button class="btn-secondary btn-small" style="margin-top:16px;" onclick="alert('Profile settings demo')"><i class="fas fa-save"></i> Save Changes</button></div>
+        </div>
+        <div style="text-align:center; margin-top:20px;"><button class="btn-secondary" onclick="showHome()"><i class="fas fa-home"></i> Back to Home</button></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col"><h4>CampusSkill Exchange</h4><p>Peer-to-peer skill time bank<br>📧 hello@campusskill.edu<br>📍 Lovely Professional University, Punjab</p><p><i class="fab fa-twitter"></i> <i class="fab fa-linkedin"></i> <i class="fab fa-instagram"></i></p></div>
+      <div class="footer-col"><h4>Quick Links</h4><p><a onclick="showHome()">Home</a><br><a href="#about">About</a><br><a href="#how-it-works">How it Works</a><br><a href="#features">Features</a><br><a href="#blog">Blog</a><br><a href="#faq">FAQ</a></p></div>
+      <div class="footer-col"><h4>Resources</h4><p>Teaching Guide<br>Video Tutorials<br>Community Events<br>Skill Assessments</p></div>
+      <div class="footer-col"><h4>Legal</h4><p>Privacy Policy<br>Terms of Service<br>Community Guidelines<br>Accessibility</p></div>
+    </div>
+    <div class="copyright" style="text-align:center; margin-top:40px; padding-top:20px; border-top:1px solid #3b3570;"><p>© 2026 CampusSkill Exchange — Designed for inclusive learning & time banking. All rights reserved.</p></div>
+  </div>
+</footer>
+
+<div id="authModal" class="modal">
+  <div class="modal-content">
+    <span class="close-modal" onclick="closeAuthModal()">&times;</span>
+    <div class="modal-header"><div class="logo-icon"><i class="fas fa-handshake"></i></div><h2>Welcome Back</h2><p>Login to continue your skill exchange journey</p></div>
+    <div class="input-group"><input type="email" id="loginEmail" placeholder="University Email" value="alex@university.edu"></div>
+    <div class="input-group"><input type="password" id="loginPassword" placeholder="Password" value="123456"></div>
+    <button class="btn-primary auth-btn" onclick="handleAuth()"><i class="fas fa-arrow-right-to-bracket"></i> Login / Sign Up</button>
+    <div class="demo-note"><i class="fas fa-info-circle"></i> Demo Mode: Use any email to explore the platform</div>
+  </div>
+</div>
+
+<script>
+  let currentUser = null;
+  let userCredits = 240;
+  let userVideoURL = null;
+  let userTeachSkills = ["Python", "Public Speaking", "Web Development", "Data Structures"];
+  let userLearnSkills = ["Graphic Design", "Data Analytics", "UI/UX", "Machine Learning"];
+  let totalHoursTaught = 28;
+  let userName = "Alex Johnson";
+  let userEmail = "alex@university.edu";
+
+  const homeSection = document.getElementById('homeSection');
+  const profileSection = document.getElementById('profileSection');
+  const navProfileLink = document.getElementById('navProfile');
+  const authBtn = document.getElementById('authBtn');
+  const logoutBtn = document.getElementById('logoutBtn');
+
+  function updateProfileUI() {
+    if (currentUser) {
+      document.getElementById('profileName').innerText = userName;
+      document.getElementById('profileEmail').innerText = userEmail;
+      document.getElementById('sidebarName').innerText = userName;
+      document.getElementById('sidebarEmail').innerText = userEmail;
+      document.getElementById('settingsEmail').innerText = userEmail;
+      document.getElementById('creditBalance').innerText = userCredits;
+      document.getElementById('totalHours').innerText = totalHoursTaught;
+      document.getElementById('skillsTeachList').innerHTML = userTeachSkills.map(s => `<span class="skill-tag">${s}</span>`).join('');
+      document.getElementById('skillsLearnList').innerHTML = userLearnSkills.map(s => `<span class="skill-tag">${s}</span>`).join('');
+      if (userVideoURL) document.getElementById('videoPreview').innerHTML = `<video src="${userVideoURL}" controls style="width:100%; border-radius:20px;"></video>`;
+    }
+  }
+
+  function switchTab(tabName) {
+    document.querySelectorAll('.tab-content').forEach(tab => tab.style.display = 'none');
+    document.getElementById(`tab-${tabName}`).style.display = 'block';
+    document.querySelectorAll('.sidebar-menu li').forEach(li => li.classList.remove('active'));
+    event.currentTarget.classList.add('active');
+  }
+
+  function showHome() { homeSection.style.display = 'block'; profileSection.style.display = 'none'; if(currentUser) navProfileLink.style.display = 'inline-block'; else navProfileLink.style.display = 'none'; window.scrollTo({ top: 0, behavior: 'smooth' }); }
+  function showProfile() { if (!currentUser) { openLoginModal(); return; } homeSection.style.display = 'none'; profileSection.style.display = 'block'; updateProfileUI(); document.querySelectorAll('.tab-content').forEach(tab => tab.style.display = 'none'); document.getElementById('tab-overview').style.display = 'block'; window.scrollTo({ top: 0, behavior: 'smooth' }); }
+  function openLoginModal() { document.getElementById('authModal').classList.add('active'); }
+  function closeAuthModal() { document.getElementById('authModal').classList.remove('active'); }
+  function handleAuth() { let email = document.getElementById('loginEmail').value.trim(); if (!email) return; currentUser = { email: email }; userName = email.split('@')[0].charAt(0).toUpperCase() + email.split('@')[0].slice(1); userEmail = email; updateAuthUI(); closeAuthModal(); showProfile(); }
+  function logout() { currentUser = null; updateAuthUI(); showHome(); }
+  function updateAuthUI() { if(currentUser){ authBtn.style.display='none'; logoutBtn.style.display='inline-block'; navProfileLink.style.display='inline-block'; } else { authBtn.style.display='inline-block'; logoutBtn.style.display='none'; navProfileLink.style.display='none'; homeSection.style.display='block'; profileSection.style.display='none'; } }
+  function addSampleCredits() { if(!currentUser){ openLoginModal(); return; } userCredits += 50; document.getElementById('creditBalance').innerText = userCredits; alert("🎉 +50 Skill Credits added!"); }
+  function addSkillPrompt() { let skill = prompt("Enter a skill to add:"); if(skill && skill.trim()) { userTeachSkills.push(skill.trim()); updateProfileUI(); } }
+  document.getElementById('profileVideoUpload').addEventListener('change', function(e) { let file = e.target.files[0]; if(file && file.type.startsWith('video/')){ userVideoURL = URL.createObjectURL(file); document.getElementById('videoPreview').innerHTML = `<video src="${userVideoURL}" controls style="width:100%; border-radius:20px;"></video>`; alert("Video uploaded!"); } });
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => { anchor.addEventListener('click', function(e) { let targetId = this.getAttribute('href'); if(targetId && targetId !== '#'){ let target = document.querySelector(targetId); if(target){ e.preventDefault(); if(profileSection.style.display === 'block') showHome(); setTimeout(() => target.scrollIntoView({ behavior: 'smooth' }), 100); } } }); });
+  window.addEventListener('load', () => { showHome(); });
+</script>
+</body>
+</html>
